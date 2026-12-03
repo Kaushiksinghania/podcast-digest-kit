@@ -143,12 +143,19 @@ def _index_entries(url: str, timeout: int) -> list:
     return out
 
 
-def transcript_page(meta: dict, title: str, raw_desc: str, timeout: int) -> str:
+def transcript_page(meta: dict, title: str, raw_desc: str, timeout: int, link: str = "") -> str:
     """Find a free transcript page for an episode (SPEC §5 tier 1), or ''.
 
+    0. The feed's `transcript_from_link` rule: a regex on the episode link whose first
+       group fills a URL template (e.g. NPR: /nx-s1-123/ -> npr.org/transcripts/nx-s1-123).
     1. A link in the show notes that says it is a transcript (or a Google Doc).
     2. A match by title in the feed's `transcript_index` (companion Substack feed or listing page).
     """
+    rule = meta.get("transcript_from_link")
+    if rule and link:
+        m = re.search(rule["match"], link)
+        if m:
+            return rule["url"].format(m.group(1))
     links = re.findall(r'https?://[^\s"<>\]\)]+', raw_desc or "")
     for l in links:
         l = l.replace("&amp;", "&").rstrip(".,;")
@@ -238,7 +245,8 @@ def main() -> int:
                     "description": desc[:2000],
                     "website_transcripts": bool(meta.get("website_transcripts")),
                     "transcript_page": transcript_page(
-                        meta, text_of(item.find("title")), raw_desc, args.timeout),
+                        meta, text_of(item.find("title")), raw_desc, args.timeout,
+                        text_of(item.find("link"))),
                     "categories": meta.get("categories", []),
                 }
             )

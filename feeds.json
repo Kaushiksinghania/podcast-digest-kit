@@ -1,5 +1,5 @@
 {
-  "_readme": "Podcast feeds. Add/remove entries freely — that is the only edit needed to change coverage. 'website_transcripts' means the show publishes speaker-labelled transcripts on its own site, which is the highest-quality transcript path. NOTE: 'Z47 Moments' is included from the original curated list as an example of a firm-produced show — drop it if it is not relevant to you. 'parked': true keeps a show in the directory without fetching it (no free transcript). 'categories' become the Notion Tags. 'transcript_index' is a companion feed or listing page searched by title for a free transcript. 'host' and 'transcript_source' feed the Notion 'Podcast directory' database, which each run syncs from this file (see destinations/notion.md).",
+  "_readme": "Podcast feeds. Add/remove entries freely — that is the only edit needed to change coverage. 'website_transcripts' means the show publishes speaker-labelled transcripts on its own site, which is the highest-quality transcript path. NOTE: 'Z47 Moments' is included from the original curated list as an example of a firm-produced show — drop it if it is not relevant to you. 'parked': true keeps a show in the directory without fetching it (no free transcript). 'categories' become the Notion Tags. 'transcript_from_link' builds the transcript URL from the episode link ({\"match\": regex with one group, \"url\": template with {}}). 'transcript_index' is a companion feed or listing page searched by title for a free transcript. 'host' and 'transcript_source' feed the Notion 'Podcast directory' database, which each run syncs from this file (see destinations/notion.md).",
   "feeds": {
     "Stepchange": {
       "name": "Climate Papa",
@@ -466,6 +466,62 @@
       "transcript_index": "https://thedailybrief.zerodha.com/feed",
       "transcript_source": "thedailybrief.zerodha.com transcript (some episodes)"
     },
+    "Planet Money": {
+      "name": "Planet Money",
+      "host": "NPR",
+      "rss": "https://feeds.npr.org/510289/podcast.xml",
+      "apple_id": 290783428,
+      "categories": [
+        "Macro"
+      ],
+      "transcript_from_link": {
+        "match": "/(nx-s1-\\d+)/",
+        "url": "https://www.npr.org/transcripts/{}"
+      },
+      "transcript_source": "npr.org transcript page"
+    },
+    "The Indicator from Planet Money": {
+      "name": "The Indicator from Planet Money",
+      "host": "NPR",
+      "rss": "https://feeds.npr.org/510325/podcast.xml",
+      "apple_id": 1320118593,
+      "categories": [
+        "Macro"
+      ],
+      "transcript_from_link": {
+        "match": "/(nx-s1-\\d+)/",
+        "url": "https://www.npr.org/transcripts/{}"
+      },
+      "transcript_source": "npr.org transcript page"
+    },
+    "Throughline": {
+      "name": "Throughline",
+      "host": "NPR",
+      "rss": "https://feeds.npr.org/510333/podcast.xml",
+      "apple_id": 1451109634,
+      "categories": [
+        "Geopolitics"
+      ],
+      "transcript_from_link": {
+        "match": "/(nx-s1-\\d+)/",
+        "url": "https://www.npr.org/transcripts/{}"
+      },
+      "transcript_source": "npr.org transcript page (most episodes; rebroadcasts often have none)"
+    },
+    "Short Wave": {
+      "name": "Short Wave",
+      "host": "NPR",
+      "rss": "https://feeds.npr.org/510351/podcast.xml",
+      "apple_id": 1482575855,
+      "categories": [
+        "Tech & AI"
+      ],
+      "transcript_from_link": {
+        "match": "/(nx-s1-\\d+)/",
+        "url": "https://www.npr.org/transcripts/{}"
+      },
+      "transcript_source": "npr.org transcript page"
+    },
     "Switched On": {
       "name": "Switched On",
       "host": "BloombergNEF",
@@ -672,6 +728,16 @@
       ],
       "parked": true,
       "parked_reason": "no free transcript",
+      "transcript_source": "None free (parked)"
+    },
+    "Fresh Air": {
+      "name": "Fresh Air",
+      "host": "NPR",
+      "rss": "https://feeds.npr.org/381444908/podcast.xml",
+      "apple_id": 214089682,
+      "categories": [],
+      "parked": true,
+      "parked_reason": "no free transcript: npr.org transcript page for each episode is empty (checked 14 episodes, Oct-Dec 2026)",
       "transcript_source": "None free (parked)"
     }
   }

@@ -84,6 +84,15 @@ def from_website(url: str, notes) -> str | None:
     # crude HTML strip; a real implementation should target the transcript container
     import re
 
+    # NPR transcript pages (npr.org/transcripts/<id>) exist for every episode, but many
+    # are empty until NPR posts the text. Keep only the transcript block; none -> no transcript.
+    if "npr.org/transcripts/" in url:
+        m = re.search(r'(?s)<div class="transcript storytext".*?</b>(.*?)<div class="share-tools', text)
+        if not m:
+            note(notes, "npr transcript page has no transcript yet")
+            return None
+        text = m.group(1)
+        text = re.sub(r'(?s)<p class="disclaimer">.*', " ", text)
     text = re.sub(r"(?is)<(script|style).*?</\1>", " ", text)
     text = re.sub(r"(?s)<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
